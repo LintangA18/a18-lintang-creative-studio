@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A18 Lin-Tang Creative Studio — PT. Mitra Multiguna Jabodetabek</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: {
+              950: '#070B14',
+              900: '#0D1424',
+              850: '#121C32',
+              800: '#17233E',
+            },
+            gold: {
+              400: '#FBBF24',
+              500: '#F5B82E',
+              600: '#D99B16',
+            },
+            wolfblue: {
+              400: '#38BDF8',
+              500: '#0EA5E9',
+              600: '#2563EB',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #070B14;
+      color: #F1F5F9;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070B14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #F5B82E;
+    }
+
+    .sidebar-panel {
+      background: linear-gradient(180deg, #0D1424 0%, #090E1A 55%, #070B14 100%);
+      border-right: 1px solid rgba(245, 184, 46, 0.16);
+    }
+
+    .hero-card {
+      background:
+        radial-gradient(circle at 86% 22%, rgba(245, 184, 46, 0.20) 0%, transparent 40%),
+        radial-gradient(circle at 18% 82%, rgba(14, 165, 233, 0.22) 0%, transparent 45%),
+        linear-gradient(125deg, #121C32 0%, #0D1424 55%, #070B14 100%);
+      border: 1px solid rgba(245, 184, 46, 0.28);
+    }
+
+    .surface-card {
+      background-color: #0D1424;
+      border: 1px solid rgba(56, 189, 248, 0.14);
+    }
+
+    .surface-card-gold {
+      background-color: #0D1424;
+      border: 1px solid rgba(245, 184, 46, 0.26);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="bg-obsidian-950 text-slate-100 antialiased overflow-x-hidden">
+
+  <!-- Toast Notification Container (No alert() or confirm()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none max-w-sm"></div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+  <div class="flex min-h-screen">
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside id="sidebar" class="sidebar-panel text-slate-100 fixed lg:sticky top-0 left-0 z-40 h-screen flex flex-col transition-all duration-300 -translate-x-full lg:translate-x-0 shadow-2xl shrink-0 select-none" style="width: 280px;">
+
+      <!-- Studio Brand Header -->
+      <div class="p-4 flex items-center justify-between border-b border-slate-800/90">
+        <div class="flex items-center gap-3 overflow-hidden">
+          <div class="relative shrink-0">
+            <img
+              src="https://301029.jpg"
+              alt="Logo A18 Lin-Tang"
+              onerror="applyLogoFallback(this)"
+              class="w-12 h-12 rounded-2xl object-cover border-2 border-gold-500/70 shadow-lg bg-obsidian-950"
+            />
+            <span title="AI Team Ready" class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-wolfblue-400 border-2 border-obsidian-900 rounded-full"></span>
+          </div>
+          <div class="sidebar-label transition-opacity duration-200 overflow-hidden">
+            <h1 class="font-extrabold text-sm tracking-tight text-white leading-tight truncate">A18 Lin-Tang</h1>
+            <p class="text-[11px] text-gold-400 font-semibold truncate">Creative Studio</p>
+            <p class="text-[10px] text-slate-400 truncate">PT. Mitra Multiguna Jabodetabek</p>
+          </div>
+        </div>
+
+        <!-- Desktop Collapse Toggle -->
+        <button onclick="toggleSidebarCollapse()" title="Perkecil / Perbesar Sidebar" class="hidden lg:flex w-8 h-8 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-slate-700/70 items-center justify-center text-gold-400 transition shrink-0">
+          <svg id="collapse-icon" class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/>
+          </svg>
+        </button>
+
+        <!-- Mobile Close Button -->
+        <button onclick="toggleMobileSidebar(false)" aria-label="Tutup Menu" class="lg:hidden w-8 h-8 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-slate-700/70 flex items-center justify-center text-slate-300">
+          ✕
+        </button>
+      </div>
+
+      <!-- Navigation Menus -->
+      <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+        <!-- Main Menu -->
+        <div>
+          <ul class="space-y-1" id="nav-main"></ul>
+        </div>
+
+        <!-- AI WORKSPACE -->
+        <div>
+          <p class="sidebar-label px-3 mb-2 text-[10px] font-bold uppercase tracking-wider text-gold-400/80">AI Workspace</p>
+          <ul class="space-y-1" id="nav-workspace"></ul>
+        </div>
+
+        <!-- SETTINGS -->
+        <div>
+          <p class="sidebar-label px-3 mb-2 text-[10px] font-bold uppercase tracking-wider text-wolfblue-400/80">Settings</p>
+          <ul class="space-y-1" id="nav-settings"></ul>
+        </div>
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="p-3 border-t border-slate-800/90">
+        <div class="bg-obsidian-850/90 border border-gold-500/20 rounded-2xl p-3 flex items-center gap-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+          <div class="sidebar-label overflow-hidden">
+            <p class="text-xs font-bold text-white truncate">Merintis • Berkembang • Maju</p>
+            <p class="text-[10px] text-slate-400 truncate">Your AI team is ready</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main class="flex-1 min-w-0 flex flex-col bg-obsidian-950">
+
+      <!-- Top Header -->
+      <header class="bg-obsidian-900/90 backdrop-blur-md border-b border-slate-800/90 sticky top-0 z-20 px-4 sm:px-8 py-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <button onclick="toggleMobileSidebar(true)" aria-label="Buka Menu" class="lg:hidden p-2.5 rounded-xl bg-obsidian-850 border border-slate-700/70 text-gold-400 hover:bg-obsidian-800 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+              </svg>
+            </button>
+            <div>
+              <h2 id="greeting-title" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Selamat malam, Tim A18 Lin-Tang 👋</h2>
+              <p id="current-date-text" class="text-xs sm:text-sm text-slate-400 mt-0.5">Memuat tanggal...</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+            <button onclick="openNewProjectModal()" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 text-xs sm:text-sm font-extrabold shadow-md shadow-gold-500/20 transition flex items-center gap-1.5">
+              <span>+ Buat proyek baru</span>
+            </button>
+            <button onclick="openAiDrawer()" class="px-4 py-2 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-wolfblue-400 border border-wolfblue-500/40 text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+              <span>✨ AI Assistant</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Body -->
+      <div class="flex-1 px-4 sm:px-8 py-6 max-w-7xl w-full mx-auto space-y-6">
+
+        <!-- Instagram Connection Status Strip -->
+        <div class="bg-obsidian-900 border border-gold-500/25 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-gold-400 shrink-0"></span>
+            <p class="text-xs sm:text-sm font-medium text-slate-200">
+              Connected to Instagram <span id="header-ig-handle" class="font-bold text-gold-400">@a18lintang.mmj</span> • <span id="header-autopost-badge" class="text-wolfblue-400 font-semibold">Auto-Post Pipeline Aktif</span>
+            </p>
+          </div>
+          <div class="flex items-center gap-3 text-xs">
+            <span class="text-slate-400 hidden sm:inline">PT. Mitra Multiguna Jabodetabek</span>
+            <button onclick="switchTab('instagram')" class="text-gold-400 hover:text-gold-300 font-bold underline underline-offset-2">Atur Agent Skill</button>
+          </div>
+        </div>
+
+        <!-- Dynamic Route / Tab Content -->
+        <div id="tab-content" class="fade-in"></div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL: BUAT PROYEK BARU ==================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
+    <div class="surface-card-gold rounded-3xl max-w-lg w-full p-6 shadow-2xl fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <img src="https://301029.jpg" alt="A18 Lin-Tang" onerror="applyLogoFallback(this)" class="w-9 h-9 rounded-xl object-cover border border-gold-500/60 bg-obsidian-950">
+          <div>
+            <h3 class="font-bold text-lg text-white">Buat Proyek Baru — A18 Lin-Tang</h3>
+            <p class="text-xs text-slate-400">Masuk otomatis ke antrean CEO Check & jadwal mingguan</p>
+          </div>
+        </div>
+        <button onclick="closeNewProjectModal()" aria-label="Tutup Modal" class="w-8 h-8 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 flex items-center justify-center text-slate-300">✕</button>
+      </div>
+
+      <form onsubmit="handleCreateProject(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-200 mb-1">Judul / Topik Konten</label>
+          <input id="proj-title" type="text" required placeholder="Contoh: Solusi Dana Cepat & Transparan Jabodetabek untuk Usaha" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-slate-700 focus:outline-none focus:ring-2 focus:ring-gold-500 text-sm text-white">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-200 mb-1">Format Konten</label>
+            <select id="proj-format" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-slate-700 focus:outline-none focus:ring-2 focus:ring-gold-500 text-sm text-white">
+              <option value="Reels">Reels (Video Pendek)</option>
+              <option value="Carousel">Carousel (Slide Edukasi)</option>
+              <option value="Single Feed">Single Feed (Foto / Poster)</option>
+              <option value="Story">Story (Interaktif)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-200 mb-1">Jadwal Hari</label>
+            <select id="proj-day" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-slate-700 focus:outline-none focus:ring-2 focus:ring-gold-500 text-sm text-white">
+              <option value="Senin">Senin</option>
+              <option value="Selasa">Selasa</option>
+              <option value="Rabu">Rabu</option>
+              <option value="Kamis" selected>Kamis</option>
+              <option value="Jumat">Jumat</option>
+              <option value="Sabtu">Sabtu</option>
+              <option value="Minggu">Minggu</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-200 mb-1">Draft Caption / Hook</label>
+          <textarea id="proj-caption" rows="3" placeholder="Tulis draft singkat atau klik tombol generate AI di bawah..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-slate-700 focus:outline-none focus:ring-2 focus:ring-gold-500 text-sm text-white"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <button type="button" onclick="autoFillProjectWithAI()" id="btn-autofill-proj" class="px-3.5 py-2 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-gold-400 text-xs font-bold border border-gold-500/35 transition">
+            ✨ Buatkan Caption AI
+          </button>
+          <div class="flex gap-2">
+            <button type="button" onclick="closeNewProjectModal()" class="px-4 py-2 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-slate-300 text-xs font-semibold">Batal</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 text-xs font-extrabold shadow-sm">Simpan Proyek</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OVER DRAWER: AI ASSISTANT ==================== -->
+  <div id="ai-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/75 backdrop-blur-xs">
+    <div class="bg-obsidian-900 border-l border-gold-500/25 w-full max-w-md h-full shadow-2xl flex flex-col justify-between fade-in">
+      <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-obsidian-950 text-white">
+        <div class="flex items-center gap-2.5">
+          <img src="https://301029.jpg" alt="A18 Lin-Tang AI" onerror="applyLogoFallback(this)" class="w-9 h-9 rounded-xl object-cover border border-gold-500/60 bg-obsidian-900">
+          <div>
+            <h3 class="font-bold text-sm text-white">A18 Lin-Tang AI Assistant</h3>
+            <p class="text-[11px] text-gold-400">PT. Mitra Multiguna Jabodetabek • Gemini AI</p>
+          </div>
+        </div>
+        <button onclick="closeAiDrawer()" aria-label="Tutup AI Assistant" class="w-8 h-8 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 flex items-center justify-center text-slate-300">✕</button>
+      </div>
+
+      <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-obsidian-950/60">
+        <div class="bg-obsidian-850 border border-slate-700/70 rounded-2xl p-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+          Halo! Saya <strong class="text-gold-400">A18 Lin-Tang AI Assistant</strong> untuk <strong class="text-white">PT. Mitra Multiguna Jabodetabek</strong> (Merintis, berkembang, maju). Tanyakan ide konten Instagram, *hook* Reels, *caption* edukatif, atau alur *Auto-DM* untuk prospek Jabodetabek.
+        </div>
+      </div>
+
+      <div class="p-3.5 border-t border-slate-800 bg-obsidian-900 space-y-2">
+        <div class="flex gap-1.5 overflow-x-auto pb-1">
+          <button onclick="quickAiPrompt('Buatkan 3 ide konten Reels edukasi pembiayaan & finansial untuk audiens Jabodetabek')" class="shrink-0 px-2.5 py-1 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-gold-400 text-[11px] font-semibold border border-gold-500/25">💡 3 Ide Reels Jabodetabek</button>
+          <button onclick="quickAiPrompt('Tulis caption Carousel 5 slide tentang cara mengatur arus kas usaha agar berkembang dan maju')" class="shrink-0 px-2.5 py-1 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-wolfblue-400 text-[11px] font-semibold border border-wolfblue-500/25">✍️ Caption Carousel</button>
+          <button onclick="quickAiPrompt('Buatkan pesan Auto-DM Instagram ramah saat audiens berkomentar INFO atau CICILAN')" class="shrink-0 px-2.5 py-1 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-gold-400 text-[11px] font-semibold border border-gold-500/25">🤖 Script Auto-DM</button>
+        </div>
+        <form onsubmit="sendAiChat(event)" class="flex gap-2">
+          <input id="ai-chat-input" type="text" required placeholder="Ketik pesan untuk AI Assistant..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-slate-700 focus:outline-none focus:ring-2 focus:ring-gold-500 text-sm text-white">
+          <button type="submit" id="ai-chat-send" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 text-sm font-extrabold transition">Kirim</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    // Embedded SVG fallback emblem matching A18 Lin-Tang Golden Wolf & Metallic Cyan-Blue
+    const FALLBACK_LOGO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+        <rect width="120" height="120" rx="22" fill="#070B14"/>
+        <circle cx="66" cy="58" r="38" fill="none" stroke="#0EA5E9" stroke-width="4"/>
+        <path d="M14 52 L22 20 L38 35 L52 28 L58 42 L48 58 L30 64 L18 76 L10 66 Z" fill="#F5B82E"/>
+        <circle cx="38" cy="43" r="3" fill="#38BDF8"/>
+        <text x="30" y="84" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="28" fill="#38BDF8">A18</text>
+        <rect x="14" y="88" width="92" height="20" rx="6" fill="#0D1424" stroke="#F5B82E" stroke-width="2"/>
+        <text x="60" y="102" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="11" fill="#F8FAFC">LIN-TANG</text>
+      </svg>
+    `);
+
+    function applyLogoFallback(imgEl) {
+      if (!imgEl || imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = "true";
+      imgEl.src = FALLBACK_LOGO_SVG;
+    }
+
+    // ==================== CENTRAL APPLICATION STATE ====================
+    const appState = {
+      activeTab: 'overview',
+      sidebarCollapsed: false,
+      agentSkill: {
+        skillName: 'A18 Lin-Tang IG Growth & Lead Agent',
+        persona: 'Profesional, tegas, terpercaya, dan ramah — merepresentasikan PT. Mitra Multiguna Jabodetabek (Merintis, berkembang, maju)',
+        nicheVoice: 'Solusi pembiayaan & finansial terpercaya di area Jabodetabek, edukasi arus kas usaha, tips cerdas mengatur keuangan & cicilan',
+        captionRules: 'Awali dengan Hook kuat 3 detik, sajikan poin jelas & mudah dipahami, gunakan CTA komentar kata kunci (INFO / CICILAN / BPKB) untuk memicu Auto-DM, dan sertakan 4-6 hashtag relevan.',
+        visualRules: 'Gunakan nuansa gelap midnight obsidian (#070B14 / #0D1424), aksen emas (#F5B82E) & biru metalik/cyan (#0EA5E9 / #2563EB), tipografi tegas, rasio 4:5 atau 9:16.',
+        igHandle: '@a18lintang.mmj',
+        igUserId: '17841401829301800',
+        autoPostEnabled: true
+      },
+      generatedPackage: {
+        topic: 'Panduan Mengatur Anggaran & Pembiayaan Usaha Aman di Jabodetabek',
+        format: 'Carousel',
+        scheduleSlot: 'Jumat, 18:30 WIB',
+        hook: 'Mau usaha di Jabodetabek terus berkembang & maju tanpa bikin arus kas tersendat? Cek 4 langkah praktis ini!',
+        caption: 'Dalam perjalanan merintis, berkembang, dan maju bersama PT. Mitra Multiguna Jabodetabek, pengelolaan keuangan yang rapi adalah kunci utama.\n\n1. Pisahkan dana operasional harian & dana cadangan\n2. Hitung estimasi cicilan agar tetap nyaman di kas bulanan\n3. Pilih jalur layanan yang jelas, resmi, dan transparan\n4. Evaluasi target usaha secara rutin setiap minggu\n\nKetik "INFO" di kolom komentar agar Agent kami kirimkan panduan & info layanan ke DM Anda! 👇',
+        hashtags: '#A18LinTang #MitraMultigunaJabodetabek #MerintisBerkembangMaju #EdukasiFinansial #UMKMJabodetabek',
+        visualPrompt: 'Midnight obsidian (#070B14) Instagram carousel cover with metallic cyan-blue (#0EA5E9) geometric frames, golden wolf (#F5B82E) emblem accent, crisp bold Indonesian headline, high contrast studio lighting.',
+        status: 'Siap Kirim ke CEO Check'
+      },
+      ceoQueue: [
+        {
+          id: 'ceo-1',
+          title: '4 Langkah Mengatur Arus Kas Usaha di Jabodetabek',
+          format: 'Carousel',
+          agent: 'A18 Lin-Tang IG Growth Agent',
+          schedule: 'Besok, 18:30 WIB',
+          caption: 'Usaha makin berkembang di Jabodetabek? Pastikan arus kas tetap sehat dengan 4 langkah ini! Komen "INFO" untuk info lengkap via DM 👇 #A18LinTang #MitraMultigunaJabodetabek',
+          hashtags: '#A18LinTang #MitraMultigunaJabodetabek #InfoJabodetabek #EdukasiUsaha',
+          visualPrompt: 'Dark obsidian & cyan-blue slide with golden wolf highlight and bold Indonesian typography.',
+          autoPostStatus: 'Menunggu Approval CEO',
+          status: 'pending'
+        },
+        {
+          id: 'ceo-2',
+          title: 'Tips Cerdas Menyiapkan Dana Kebutuhan Mendesak Tanpa Panik',
+          format: 'Reels',
+          agent: 'A18 Script & Hook Agent',
+          schedule: 'Sabtu, 12:00 WIB',
+          caption: 'Kebutuhan mendadak sering bikin rencana berantakan. Simak cara menyiapkan strategi aman bersama PT. Mitra Multiguna Jabodetabek! Ketik "CICILAN" di komentar.',
+          hashtags: '#A18LinTang #MitraMultigunaJabodetabek #TipsKeuangan #ReelsEdukasi',
+          visualPrompt: '9:16 Reels cover with midnight obsidian background, golden wolf crest, and metallic cyan glow.',
+          autoPostStatus: 'Menunggu Approval CEO',
+          status: 'pending'
+        },
+        {
+          id: 'ceo-3',
+          title: 'Komitmen A18 Lin-Tang: Merintis, Berkembang, Maju Bersama',
+          format: 'Single Feed',
+          agent: 'A18 Lin-Tang IG Growth Agent',
+          schedule: 'Minggu, 19:00 WIB',
+          caption: 'PT. Mitra Multiguna Jabodetabek hadir mendampingi langkah Anda — merintis, berkembang, dan maju dengan layanan terpercaya. Ketik "INFO" untuk terhubung!',
+          hashtags: '#PTMitraMultigunaJabodetabek #A18LinTang #MerintisBerkembangMaju #Jabodetabek',
+          visualPrompt: 'Executive dark navy & metallic blue poster with golden wolf A18 Lin-Tang emblem.',
+          autoPostStatus: 'Menunggu Approval CEO',
+          status: 'pending'
+        }
+      ],
+      schedules: [
+        { id: 1, day: 'Senin', time: '11:30', title: 'Rencana Arus Kas Awal Pekan', format: 'Carousel', status: 'Tayang' },
+        { id: 2, day: 'Selasa', time: '18:30', title: '3 Kesalahan Mengatur Cicilan', format: 'Reels', status: 'Tayang' },
+        { id: 3, day: 'Rabu', time: '19:00', title: 'Kisah Usaha Berkembang di Bekasi', format: 'Carousel', status: 'Tayang' },
+        { id: 4, day: 'Kamis', time: '17:00', title: 'Q&A Layanan & Alur Pengajuan', format: 'Story', status: 'Terjadwal' },
+        { id: 5, day: 'Jumat', time: '18:30', title: '4 Langkah Mengatur Arus Kas Usaha', format: 'Carousel', status: 'Draft' },
+        { id: 6, day: 'Sabtu', time: '12:00', title: 'Strategi Dana Kebutuhan Mendesak', format: 'Reels', status: 'Draft' },
+        { id: 7, day: 'Minggu', time: '19:00', title: 'Merintis, Berkembang, Maju Bersama', format: 'Single Feed', status: 'Draft' }
+      ],
+      contents: [
+        { id: 101, title: '4 Langkah Mengatur Arus Kas Usaha di Jabodetabek', format: 'Carousel', status: 'Menunggu Review', date: '04 Des 2026', likes: '-', leads: '-' },
+        { id: 102, title: 'Tips Cerdas Menyiapkan Dana Kebutuhan Mendesak', format: 'Reels', status: 'Menunggu Review', date: '05 Des 2026', likes: '-', leads: '-' },
+        { id: 103, title: 'Kisah Usaha Berkembang di Bekasi', format: 'Carousel', status: 'Tayang', date: '02 Des 2026', likes: '1.780', leads: '82 DM' },
+        { id: 104, title: '3 Kesalahan Mengatur Cicilan', format: 'Reels', status: 'Tayang', date: '01 Des 2026', likes: '3.940', leads: '149 DM' },
+        { id: 105, title: 'Q&A Layanan & Alur Pengajuan', format: 'Story', status: 'Terjadwal', date: '04 Des 2026', likes: '-', leads: '-' }
+      ],
+      contentFilter: 'Semua',
+      whatsappLeads: [
+        { id: 'wa-1', name: 'Rizky Pratama', igHandle: '@rizky.depok', keyword: 'INFO', status: 'Baru Masuk', time: '4 mnt lalu', message: 'Halo min A18 Lin-Tang, saya di Depok. Tadi komen INFO soal layanan Mitra Multiguna Jabodetabek, boleh minta detailnya?' },
+        { id: 'wa-2', name: 'Siti Rahmawati', igHandle: '@rahma.bks', keyword: 'CICILAN', status: 'Follow-up', time: '25 mnt lalu', message: 'Siang kak, usaha saya di Bekasi. Kalau estimasi cicilan bulanan simulasinya bagaimana ya?' },
+        { id: 'wa-3', name: 'Bambang Hermawan', igHandle: '@bambang_tng', keyword: 'BPKB', status: 'Terjadwal', time: '1 jam lalu', message: 'Terima kasih penjelasannya kak, saya ingin konfirmasi jadwal konsultasi di area Tangerang.' }
+      ],
+      selectedLeadId: 'wa-1',
+      reviews: [
+        { name: 'Rizky Pratama', role: 'Pelaku Usaha • Depok', rating: 5, text: 'Respon tim A18 Lin-Tang cepat dan penjelasannya jelas. Dari komentar IG langsung diarahkan ke informasi yang dibutuhkan.' },
+        { name: 'Siti Rahmawati', role: 'Pemilik Usaha • Bekasi', rating: 5, text: 'Konten edukasi finansialnya sangat relevan untuk pelaku usaha di Jabodetabek dan mudah dipahami.' },
+        { name: 'Bambang Hermawan', role: 'Nasabah • Tangerang', rating: 5, text: 'Pelayanan PT. Mitra Multiguna Jabodetabek rapi, transparan, dan profesional.' }
+      ],
+      aiAgents: [
+        { name: 'A18 Lin-Tang IG Growth Agent', role: 'Peracik Hook, Caption, Hashtag & Visual Prompt', skill: 'Brand Voice PT. Mitra Multiguna Jabodetabek, CTA Auto-DM', active: true, tasksDone: 214 },
+        { name: 'Wolf Visual & Thumbnail Agent', role: 'Konsep Carousel, Reels Cover & Poster', skill: 'Midnight Obsidian + Metallic Cyan + Gold Emblem Prompting', active: true, tasksDone: 138 },
+        { name: 'Jabodetabek Trend Researcher', role: 'Riset Topik Lokal & Kata Kunci Instagram', skill: 'Topik UMKM, Finansial & Audiens Jabodetabek', active: true, tasksDone: 265 },
+        { name: 'Auto-DM & Lead Router Agent', role: 'Balas Komentar Kata Kunci & Arahkan ke WhatsApp', skill: 'Keyword Trigger (INFO, CICILAN, BPKB) -> WA Center', active: true, tasksDone: 540 }
+      ],
+      todos: [
+        { id: 1, text: 'Review antrean CEO Check sebelum jadwal auto-post malam ini', done: false },
+        { id: 2, text: 'Perbarui instruksi Agent Skill untuk kampanye Jabodetabek', done: true },
+        { id: 3, text: 'Cek performa Auto-DM untuk kata kunci INFO & CICILAN', done: false },
+        { id: 4, text: 'Follow-up prospek masuk di WhatsApp Center', done: false }
+      ],
+      autoDmRules: [
+        { id: 'dm-1', keyword: 'INFO', trigger: 'Komentar Postingan & Reels', reply: 'Halo Kak! 👋 Terima kasih sudah berkomentar di @a18lintang.mmj. Info lengkap PT. Mitra Multiguna Jabodetabek sudah kami kirimkan di sini ya.', active: true, hits: 234 },
+        { id: 'dm-2', keyword: 'CICILAN', trigger: 'Komentar & Story Reply', reply: 'Hai Kak! Untuk informasi estimasi & simulasi cicilan bersama A18 Lin-Tang, tim kami siap bantu jelaskan secara transparan.', active: true, hits: 142 },
+        { id: 'dm-3', keyword: 'BPKB', trigger: 'Komentar Reels Edukasi', reply: 'Halo Kak! Layanan PT. Mitra Multiguna Jabodetabek siap membantu Anda — merintis, berkembang, dan maju bersama.', active: true, hits: 164 }
+      ],
+      scriptResult: '',
+      editorAiResult: '',
+      researchResult: ''
+    };
+
+    // ==================== GEMINI API CLIENT WITH EXPONENTIAL BACKOFF ====================
+    async function callGeminiAPI(promptText, customSystemInstruction = null) {
+      const systemInstruction = customSystemInstruction || `Anda adalah asisten AI resmi untuk "A18 Lin-Tang Creative Studio" milik "PT. Mitra Multiguna Jabodetabek" (tagline: Merintis, berkembang, maju).
+Persona agen: ${appState.agentSkill.persona}.
+Niche & Brand Voice: ${appState.agentSkill.nicheVoice}.
+Aturan Caption & Hashtag: ${appState.agentSkill.captionRules}.
+Aturan Visual Prompt: ${appState.agentSkill.visualRules}.
+Selalu balas dalam Bahasa Indonesia yang rapi, terstruktur, dan praktis.`;
+
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: promptText }] }],
+        systemInstruction: {
+          parts: [{ text: systemInstruction }]
+        }
+      };
+
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            throw new Error(`API status ${response.status}`);
+          }
+
+          const data = await response.json();
+          const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text && text.trim()) {
+            return text.trim();
+          }
+          throw new Error("Empty Gemini response");
+        } catch (_err) {
+          if (attempt < delays.length) {
+            await new Promise(resolve => setTimeout(resolve, delays[attempt]));
+          } else {
+            return null;
+          }
+        }
+      }
+      return null;
+    }
+
+    function createFallbackPackage(topic, format, scheduleSlot) {
+      const cleanTopic = topic.trim() || 'Solusi Finansial & Pengembangan Usaha Jabodetabek';
+      return {
+        topic: cleanTopic,
+        format,
+        scheduleSlot,
+        hook: `Warga Jabodetabek wajib simak! Begini cara cerdas menyikapi "${cleanTopic}" agar tetap aman & terukur.`,
+        caption: `Bersama A18 Lin-Tang Creative Studio — PT. Mitra Multiguna Jabodetabek (Merintis, berkembang, maju), berikut poin utama seputar ${cleanTopic.toLowerCase()}:\n\n1. Susun rencana kebutuhan & arus kas secara realistis\n2. Pastikan proses jelas, aman, dan transparan sejak awal\n3. Sesuaikan langkah dengan target pertumbuhan Anda di Jabodetabek\n\nKetik "INFO" di kolom komentar agar Agent kami kirimkan detail lengkap ke DM Anda! 👇`,
+        hashtags: '#A18LinTang #MitraMultigunaJabodetabek #MerintisBerkembangMaju #InfoJabodetabek #EdukasiFinansial',
+        visualPrompt: `Midnight obsidian (#070B14) Instagram ${format} creative with metallic cyan-blue (#0EA5E9) accents, golden wolf (#F5B82E) emblem highlight, bold Indonesian headline "${cleanTopic}", crisp modern studio aesthetic.`,
+        status: 'Siap Kirim ke CEO Check'
+      };
+    }
+
+    // ==================== SIDEBAR NAVIGATION ====================
+    function getNavigationGroups() {
+      const pendingCeoCount = appState.ceoQueue.filter(item => item.status === 'pending').length;
+      return {
+        main: [
+          { id: 'overview', label: 'Overview', icon: '🏠' },
+          { id: 'ceo-check', label: 'CEO Check', icon: '✅', badge: pendingCeoCount, goldBadge: true },
+          { id: 'schedule', label: 'Weekly Schedule', icon: '📅' },
+          { id: 'funnel', label: 'Funnel', icon: '📊' },
+          { id: 'instagram', label: 'Instagram', icon: '📸' },
+          { id: 'content', label: 'My Content', icon: '🎬' },
+          { id: 'whatsapp', label: 'WhatsApp Center', icon: '💬' },
+          { id: 'reviews', label: 'Reviews', icon: '⭐' }
+        ],
+        workspace: [
+          { id: 'team', label: 'Team', icon: '✨' },
+          { id: 'todo', label: 'To-do', icon: '☑️' },
+          { id: 'scripts', label: 'Scripts', icon: '📝' },
+          { id: 'editor', label: 'Editor & Thumbnail', icon: '🎨' },
+          { id: 'research', label: 'Creator Research', icon: '🔍' }
+        ],
+        settings: [
+          { id: 'auto-dm', label: 'Auto-DM', icon: '✈️' }
+        ]
+      };
+    }
+
+    function renderSidebar() {
+      const groups = getNavigationGroups();
+      const renderMenu = (items, containerId) => {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        el.innerHTML = items.map(item => {
+          const active = appState.activeTab === item.id;
+          return `
+            <li>
+              <button onclick="switchTab('${item.id}')"
+                class="w-full flex items-center justify-between px-3 py-2.5 rounded-2xl text-sm transition-all duration-150 ${
+                  active
+                    ? 'bg-gradient-to-r from-gold-500/20 via-wolfblue-500/15 to-obsidian-850 text-white border border-gold-500/45 font-bold shadow-sm'
+                    : 'text-slate-400 hover:bg-obsidian-850/80 hover:text-white border border-transparent font-medium'
+                }">
+                <span class="flex items-center gap-3 overflow-hidden">
+                  <span class="text-base shrink-0">${item.icon}</span>
+                  <span class="sidebar-label truncate">${item.label}</span>
+                </span>
+                ${
+                  item.badge !== undefined && item.badge > 0
+                    ? `<span class="sidebar-label ml-2 px-2 py-0.5 text-[11px] font-extrabold rounded-full ${
+                        item.goldBadge
+                          ? 'bg-gold-500 text-obsidian-950'
+                          : 'bg-wolfblue-500 text-white'
+                      }">${item.badge}</span>`
+                    : ''
+                }
+              </button>
+            </li>
+          `;
+        }).join('');
+      };
+
+      renderMenu(groups.main, 'nav-main');
+      renderMenu(groups.workspace, 'nav-workspace');
+      renderMenu(groups.settings, 'nav-settings');
+    }
+
+    // ==================== HEADER DATE & GREETING ====================
+    function updateHeaderMeta() {
+      const now = new Date();
+      const hour = now.getHours();
+      let greet = 'Selamat malam';
+      if (hour >= 4 && hour < 11) greet = 'Selamat pagi';
+      else if (hour >= 11 && hour < 15) greet = 'Selamat siang';
+      else if (hour >= 15 && hour < 18) greet = 'Selamat sore';
+
+      document.getElementById('greeting-title').textContent = `${greet}, Tim A18 Lin-Tang 👋`;
+      const dateStr = now.toLocaleDateString('id-ID', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+      document.getElementById('current-date-text').textContent = `${dateStr} • A18 Lin-Tang Creative Studio — PT. Mitra Multiguna Jabodetabek`;
+      document.getElementById('header-ig-handle').textContent = appState.agentSkill.igHandle;
+      document.getElementById('header-autopost-badge').textContent = appState.agentSkill.autoPostEnabled
+        ? 'Auto-Post Pipeline Aktif'
+        : 'Auto-Post Pipeline Dijeda';
+    }
+
+    // ==================== TAB ROUTING ====================
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      renderSidebar();
+      renderTabView();
+      toggleMobileSidebar(false);
+    }
+
+    function renderTabView() {
+      const target = document.getElementById('tab-content');
+      target.classList.remove('fade-in');
+      void target.offsetWidth;
+      target.classList.add('fade-in');
+
+      switch (appState.activeTab) {
+        case 'overview': target.innerHTML = viewOverview(); break;
+        case 'ceo-check': target.innerHTML = viewCeoCheck(); break;
+        case 'schedule': target.innerHTML = viewSchedule(); break;
+        case 'funnel': target.innerHTML = viewFunnel(); break;
+        case 'instagram': target.innerHTML = viewInstagramAgentSkill(); break;
+        case 'content': target.innerHTML = viewMyContent(); break;
+        case 'whatsapp': target.innerHTML = viewWhatsappCenter(); break;
+        case 'reviews': target.innerHTML = viewReviews(); break;
+        case 'team': target.innerHTML = viewTeam(); break;
+        case 'todo': target.innerHTML = viewTodo(); break;
+        case 'scripts': target.innerHTML = viewScripts(); break;
+        case 'editor': target.innerHTML = viewEditor(); break;
+        case 'research': target.innerHTML = viewResearch(); break;
+        case 'auto-dm': target.innerHTML = viewAutoDm(); break;
+        default: target.innerHTML = viewOverview();
+      }
+    }
+
+    // 1. OVERVIEW
+    function viewOverview() {
+      const pendingCeo = appState.ceoQueue.filter(i => i.status === 'pending').length;
+      return `
+        <div class="space-y-6">
+          <!-- Hero Banner: Create • Automate • Grow -->
+          <section class="hero-card rounded-3xl p-6 sm:p-8 text-white shadow-2xl">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div class="max-w-2xl space-y-4">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-400 text-xs font-bold">
+                  <span>🐺</span>
+                  <span>PT. MITRA MULTIGUNA JABODETABEK • MERINTIS, BERKEMBANG, MAJU</span>
+                </div>
+
+                <h2 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+                  Create <span class="text-gold-400">•</span> Automate <span class="text-wolfblue-400">•</span> Grow
+                </h2>
+
+                <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                  Studio kreatif &amp; otomasi konten <strong class="text-white">A18 Lin-Tang Creative Studio</strong>. Kelola instruksi <strong class="text-gold-400">Instagram Agent Skill</strong>, susun paket konten, tinjau di <strong class="text-wolfblue-400">CEO Check</strong>, dan jalankan simulasi <strong class="text-white">Auto-Post</strong> ke Instagram.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <button onclick="openNewProjectModal()" class="px-5 py-2.5 rounded-2xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-extrabold text-sm shadow-lg shadow-gold-500/20 transition flex items-center gap-2">
+                    <span>▶️ Buat proyek baru</span>
+                  </button>
+                  <button onclick="openAiDrawer()" class="px-5 py-2.5 rounded-2xl bg-obsidian-850 hover:bg-obsidian-800 text-wolfblue-400 border border-wolfblue-500/40 font-bold text-sm transition flex items-center gap-2">
+                    <span>✨ AI Assistant</span>
+                  </button>
+                  <button onclick="switchTab('instagram')" class="px-4 py-2.5 rounded-2xl bg-obsidian-950/80 hover:bg-obsidian-850 text-slate-200 border border-slate-700/80 font-semibold text-xs sm:text-sm transition">
+                    ⚡ Modul Agent Skill &amp; Auto-Post
+                  </button>
+                </div>
+              </div>
+
+              <!-- Logo Emblem Card -->
+              <div class="bg-obsidian-950/90 border border-gold-500/35 rounded-3xl p-4 flex items-center gap-4 self-start lg:self-center shadow-xl shrink-0">
+                <img
+                  src="https://301029.jpg"
+                  alt="Logo A18 Lin-Tang"
+                  onerror="applyLogoFallback(this)"
+                  class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border border-gold-500/50 bg-obsidian-900 shrink-0"
+                />
+                <div class="space-y-1">
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-gold-400">Official Brand</p>
+                  <p class="text-base font-extrabold text-white">A18 Lin-Tang</p>
+                  <p class="text-xs text-slate-400">PT. Mitra Multiguna Jabodetabek</p>
+                  <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-wolfblue-500/15 border border-wolfblue-500/35 text-[10px] font-bold text-wolfblue-400">
+                    ${appState.agentSkill.igHandle}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Key Metrics Grid -->
+          <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div onclick="switchTab('ceo-check')" class="cursor-pointer surface-card-gold p-5 rounded-2xl hover:border-gold-400 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-400">Antrean CEO Check</span>
+                <span class="w-8 h-8 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center">✅</span>
+              </div>
+              <p class="text-2xl font-extrabold text-white mt-2">${pendingCeo} Paket</p>
+              <p class="text-xs text-gold-400 font-semibold mt-1">Siap ditinjau &amp; disetujui →</p>
+            </div>
+
+            <div onclick="switchTab('schedule')" class="cursor-pointer surface-card p-5 rounded-2xl hover:border-wolfblue-400 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-400">Jadwal Mingguan</span>
+                <span class="w-8 h-8 rounded-xl bg-wolfblue-500/15 text-wolfblue-400 flex items-center justify-center">📅</span>
+              </div>
+              <p class="text-2xl font-extrabold text-white mt-2">${appState.schedules.length} Konten</p>
+              <p class="text-xs text-wolfblue-400 font-medium mt-1">Senin – Minggu terencana</p>
+            </div>
+
+            <div onclick="switchTab('auto-dm')" class="cursor-pointer surface-card p-5 rounded-2xl hover:border-wolfblue-400 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-400">Auto-DM Keyword</span>
+                <span class="w-8 h-8 rounded-xl bg-wolfblue-500/15 text-wolfblue-400 flex items-center justify-center">✈️</span>
+              </div>
+              <p class="text-2xl font-extrabold text-white mt-2">540 Balasan</p>
+              <p class="text-xs text-emerald-400 font-semibold mt-1">INFO • CICILAN • BPKB</p>
+            </div>
+
+            <div onclick="switchTab('whatsapp')" class="cursor-pointer surface-card-gold p-5 rounded-2xl hover:border-gold-400 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-400">Leads WhatsApp</span>
+                <span class="w-8 h-8 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center">💬</span>
+              </div>
+              <p class="text-2xl font-extrabold text-white mt-2">${appState.whatsappLeads.length} Prospek Aktif</p>
+              <p class="text-xs text-slate-300 font-medium mt-1">Area Jabodetabek</p>
+            </div>
+          </section>
+
+          <!-- Quick Overview Row -->
+          <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 surface-card rounded-3xl p-6">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="font-bold text-base text-white">Ringkasan Antrean CEO Check</h3>
+                  <p class="text-xs text-slate-400">Konten yang dihasilkan Agent Skill untuk persetujuan auto-post</p>
+                </div>
+                <button onclick="switchTab('ceo-check')" class="text-xs font-bold text-gold-400 hover:underline">Buka CEO Check</button>
+              </div>
+              <div class="space-y-3">
+                ${appState.ceoQueue.slice(0, 2).map(item => `
+                  <div class="p-4 rounded-2xl bg-obsidian-950/85 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded-md bg-wolfblue-500/15 text-wolfblue-400 text-[11px] font-bold">${item.format}</span>
+                        <span class="text-xs text-slate-400">${item.schedule}</span>
+                      </div>
+                      <h4 class="font-bold text-sm text-white mt-1">${item.title}</h4>
+                      <p class="text-xs text-slate-400 line-clamp-1 mt-0.5">${item.caption}</p>
+                    </div>
+                    <div class="shrink-0">
+                      ${
+                        item.status === 'approved'
+                          ? `<span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs font-bold">✓ Approved</span>`
+                          : `<button onclick="approveCeoItem('${item.id}')" class="px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 text-xs font-extrabold transition">Approve</button>`
+                      }
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="surface-card-gold rounded-3xl p-6 flex flex-col justify-between">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full bg-gold-500/15 text-gold-400 text-[10px] font-bold uppercase">ACTIVE SKILL</span>
+                <h3 class="font-bold text-base text-white mt-2">${appState.agentSkill.skillName}</h3>
+                <p class="text-xs text-slate-400 mt-1">${appState.agentSkill.nicheVoice}</p>
+                <div class="mt-4 p-3.5 rounded-2xl bg-obsidian-950/90 border border-slate-800 text-xs text-slate-300 space-y-1.5">
+                  <p><strong class="text-gold-400">Akun Tujuan:</strong> ${appState.agentSkill.igHandle}</p>
+                  <p><strong class="text-wolfblue-400">Mode Pipeline:</strong> ${appState.agentSkill.autoPostEnabled ? 'Otomatis setelah CEO Check' : 'Manual'}</p>
+                </div>
+              </div>
+              <button onclick="switchTab('instagram')" class="mt-4 w-full py-2.5 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-gold-400 font-bold text-xs border border-gold-500/35 transition">
+                ⚡ Kelola Agent Skill &amp; Auto-Post
+              </button>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // 2. CEO CHECK
+    function viewCeoCheck() {
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-xl font-extrabold text-white flex items-center gap-2">
+                <span>CEO Check — Persetujuan Auto-Post</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-400 border border-gold-500/40 text-xs font-bold">APPROVAL GATE</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-400">Tinjau dan setujui paket konten buatan Agent Skill sebelum masuk ke publikasi otomatis Instagram.</p>
+            </div>
+            <button onclick="openNewProjectModal()" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 text-xs font-extrabold self-start">+ Tambah Konten</button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${appState.ceoQueue.map(item => `
+              <div class="surface-card rounded-3xl p-5 flex flex-col justify-between">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-1 rounded-lg bg-wolfblue-500/15 text-wolfblue-400 text-xs font-bold">${item.format}</span>
+                    <span class="text-[11px] font-semibold text-gold-400">${item.agent}</span>
+                  </div>
+                  <h4 class="font-bold text-base text-white">${item.title}</h4>
+                  <div class="p-3.5 rounded-2xl bg-obsidian-950/90 border border-slate-800 text-xs text-slate-200 leading-relaxed">
+                    "${item.caption}"
+                    ${item.hashtags ? `<p class="mt-2 text-wolfblue-400 font-medium">${item.hashtags}</p>` : ''}
+                  </div>
+                  <div class="text-xs text-slate-400 space-y-1">
+                    <p>🕒 Jadwal: <strong class="text-white">${item.schedule}</strong></p>
+                    <p>📡 Status: <strong class="text-gold-400">${item.autoPostStatus}</strong></p>
+                  </div>
+                </div>
+
+                <div class="pt-4 mt-4 border-t border-slate-800 flex flex-wrap items-center gap-2">
+                  ${
+                    item.status === 'approved'
+                      ? `
+                        <button onclick="runSimulatedAutoPost('${item.id}')" class="w-full py-2.5 rounded-xl bg-wolfblue-500 hover:bg-wolfblue-400 text-white text-xs font-extrabold transition">
+                          🚀 Simulasi Auto-Post ke Instagram
+                        </button>
+                      `
+                      : item.status === 'published'
+                      ? `<div class="w-full py-2.5 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/35 text-xs font-bold text-center">✅ Tayang di ${appState.agentSkill.igHandle}</div>`
+                      : item.status === 'revision'
+                      ? `<div class="w-full py-2.5 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-500/35 text-xs font-bold text-center">✏️ Dikembalikan ke Agent Skill</div>`
+                      : `
+                        <button onclick="approveCeoItem('${item.id}')" class="flex-1 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 text-xs font-extrabold transition">
+                          Approve Auto-Post
+                        </button>
+                        <button onclick="reviseCeoItem('${item.id}')" class="px-3.5 py-2.5 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-slate-200 border border-slate-700 text-xs font-semibold transition">
+                          Revisi
+                        </button>
+                      `
+                  }
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function approveCeoItem(id) {
+      const target = appState.ceoQueue.find(i => i.id === id);
+      if (!target) return;
+      target.status = 'approved';
+      target.autoPostStatus = `Disetujui • Antrean Auto-Post (${target.schedule})`;
+      showToast(`"${target.title}" disetujui di CEO Check & masuk antrean Auto-Post!`);
+      renderSidebar();
+      renderTabView();
+    }
+
+    function reviseCeoItem(id) {
+      const target = appState.ceoQueue.find(i => i.id === id);
+      if (!target) return;
+      target.status = 'revision';
+      target.autoPostStatus = 'Perlu Revisi Agent Skill';
+      showToast(`Catatan revisi dikirim ke ${target.agent}.`);
+      renderSidebar();
+      renderTabView();
+    }
+
+    function runSimulatedAutoPost(id) {
+      const target = appState.ceoQueue.find(i => i.id === id);
+      if (!target) return;
+      target.status = 'published';
+      target.autoPostStatus = `Published (${appState.agentSkill.igHandle})`;
+      appState.contents.unshift({
+        id: Date.now(),
+        title: target.title,
+        format: target.format,
+        status: 'Tayang',
+        date: 'Baru saja',
+        likes: '18',
+        leads: '0 DM'
+      });
+      showToast(`Simulasi Auto-Post sukses: "${target.title}" tayang di ${appState.agentSkill.igHandle}!`);
+      renderSidebar();
+      renderTabView();
+    }
+
+    // 3. WEEKLY SCHEDULE
+    function viewSchedule() {
+      const days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-xl font-extrabold text-white">Weekly Schedule (Senin – Minggu)</h3>
+              <p class="text-xs sm:text-sm text-slate-400">Jadwal publikasi mingguan akun ${appState.agentSkill.igHandle}</p>
+            </div>
+            <button onclick="openNewProjectModal()" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 text-xs font-extrabold self-start">+ Tambah Jadwal</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3">
+            ${days.map(day => {
+              const items = appState.schedules.filter(s => s.day === day);
+              return `
+                <div class="surface-card rounded-2xl p-3.5 flex flex-col min-h-[220px]">
+                  <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-slate-800">
+                    <span class="font-bold text-xs text-white">${day}</span>
+                    <span class="text-[11px] font-bold text-gold-400">${items.length}</span>
+                  </div>
+                  <div class="space-y-2.5 flex-1">
+                    ${
+                      items.length === 0
+                        ? `<p class="text-[11px] text-slate-500 italic text-center py-6">Belum ada jadwal</p>`
+                        : items.map(post => {
+                            const badgeStyle =
+                              post.status === 'Tayang'
+                                ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                                : post.status === 'Terjadwal'
+                                ? 'bg-wolfblue-500/15 text-wolfblue-400 border border-wolfblue-500/30'
+                                : 'bg-gold-500/15 text-gold-400 border border-gold-500/30';
+                            return `
+                              <div class="p-2.5 rounded-xl bg-obsidian-950/90 border border-slate-800 space-y-1.5">
+                                <div class="flex items-center justify-between gap-1">
+                                  <span class="text-[10px] font-bold text-wolfblue-400">${post.format}</span>
+                                  <span class="text-[10px] text-slate-400">${post.time}</span>
+                                </div>
+                                <p class="text-xs font-semibold text-white leading-snug">${post.title}</p>
+                                <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold ${badgeStyle}">${post.status}</span>
+                              </div>
+                            `;
+                          }).join('')
+                    }
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // 4. FUNNEL
+    function viewFunnel() {
+      const stages = [
+        { title: '1. Reach Konten Instagram', value: '58.400', rate: '100%', note: 'Jangkauan Reels, Carousel & Story A18 Lin-Tang di Jabodetabek', bar: 'bg-wolfblue-600' },
+        { title: '2. Interaksi Komentar Keyword', value: '2.910', rate: '5.0%', note: 'Komentar kata kunci INFO, CICILAN, atau BPKB', bar: 'bg-wolfblue-500' },
+        { title: '3. Auto-DM Terkirim', value: '540', rate: '18.6%', note: 'Balasan otomatis terkirim ke DM audiens', bar: 'bg-obsidian-800 border border-wolfblue-500/40' },
+        { title: '4. Leads Masuk WhatsApp Center', value: '108', rate: '20.0%', note: 'Calon nasabah & mitra terhubung ke WhatsApp', bar: 'bg-obsidian-800 border border-gold-500/40' },
+        { title: '5. Proses & Konversi Layanan', value: '34', rate: '31.5%', note: 'Leads ditindaklanjuti tim PT. Mitra Multiguna Jabodetabek', bar: 'bg-gold-500 text-obsidian-950' }
+      ];
+
+      return `
+        <div class="space-y-5">
+          <div>
+            <h3 class="text-xl font-extrabold text-white">Content-to-Leads Funnel</h3>
+            <p class="text-xs sm:text-sm text-slate-400">Alur konversi konten Instagram &amp; Auto-DM ke WhatsApp Center PT. Mitra Multiguna Jabodetabek.</p>
+          </div>
+
+          <div class="surface-card rounded-3xl p-6 space-y-3">
+            ${stages.map((st, idx) => {
+              const isGold = idx === stages.length - 1;
+              return `
+                <div>
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-4 rounded-2xl ${st.bar} shadow-sm">
+                    <div>
+                      <p class="text-xs font-extrabold uppercase tracking-wider ${isGold ? 'text-obsidian-950' : 'text-gold-400'}">${st.title}</p>
+                      <p class="text-xs ${isGold ? 'text-obsidian-900 font-medium' : 'text-slate-200'} mt-0.5">${st.note}</p>
+                    </div>
+                    <div class="sm:text-right">
+                      <p class="text-2xl font-black ${isGold ? 'text-obsidian-950' : 'text-white'}">${st.value}</p>
+                      <p class="text-[11px] ${isGold ? 'text-obsidian-900 font-bold' : 'text-wolfblue-400'}">Konversi tahap: ${st.rate}</p>
+                    </div>
+                  </div>
+                  ${idx < stages.length - 1 ? `<div class="text-center text-slate-500 text-xs py-1">▼</div>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // 5. INSTAGRAM — AGENT SKILL & AUTO-POST PIPELINE MODULE
+    function viewInstagramAgentSkill() {
+      const sk = appState.agentSkill;
+      const pkg = appState.generatedPackage;
+
+      return `
+        <div class="space-y-6">
+          <!-- Module Header -->
+          <div class="surface-card-gold rounded-3xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <img src="https://301029.jpg" alt="Logo A18 Lin-Tang" onerror="applyLogoFallback(this)" class="w-14 h-14 rounded-2xl object-cover border border-gold-500/60 bg-obsidian-950 shrink-0">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-lg sm:text-xl font-black text-white">Instagram Agent Skill &amp; Auto-Post Pipeline</h3>
+                  <span class="px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-400 border border-gold-500/40 text-[11px] font-bold">SKILL + AUTO-POST</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+                  Atur skill agen AI, buat paket postingan lengkap (Hook, Caption, Hashtag, Jadwal &amp; Visual Prompt), kirim ke CEO Check, dan jalankan simulasi auto-post ke <strong class="text-white">${sk.igHandle}</strong>.
+                </p>
+              </div>
+            </div>
+
+            <label class="inline-flex items-center gap-2.5 bg-obsidian-950 border border-slate-700/80 px-4 py-2.5 rounded-2xl cursor-pointer self-start lg:self-auto">
+              <input type="checkbox" ${sk.autoPostEnabled ? 'checked' : ''} onchange="toggleAutoPostPipeline(this.checked)" class="w-4 h-4 accent-gold-500">
+              <span class="text-xs font-bold text-white">Auto-Post Pipeline Aktif</span>
+            </label>
+          </div>
+
+          <!-- Two-Column Workflow: Skill Config + Package Generator -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+            <!-- Left: Agent Skill Settings -->
+            <div class="surface-card rounded-3xl p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-gold-400">1 • PENGATURAN SKILL AGEN</span>
+                  <h4 class="text-base font-extrabold text-white mt-0.5">Instruksi Instagram Agent Skill</h4>
+                </div>
+                <button onclick="saveAgentSkillSettings()" class="px-3.5 py-1.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 text-xs font-extrabold transition">
+                  Simpan Skill
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Skill Agen</label>
+                  <input id="cfg-skill-name" type="text" value="${escapeHtmlAttr(sk.skillName)}" class="w-full px-3 py-2 rounded-xl bg-obsidian-950 border border-slate-700 text-xs text-white focus:outline-none focus:ring-2 focus:ring-gold-500">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Akun Instagram Tujuan</label>
+                  <input id="cfg-ig-handle" type="text" value="${escapeHtmlAttr(sk.igHandle)}" class="w-full px-3 py-2 rounded-xl bg-obsidian-950 border border-slate-700 text-xs text-white focus:outline-none focus:ring-2 focus:ring-gold-500">
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Persona &amp; Identitas Brand</label>
+                <input id="cfg-persona" type="text" value="${escapeHtmlAttr(sk.persona)}" class="w-full px-3 py-2 rounded-xl bg-obsidian-950 border border-slate-700 text-xs text-white focus:outline-none focus:ring-2 focus:ring-gold-500">
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Niche &amp; Brand Voice (PT. Mitra Multiguna Jabodetabek)</label>
+                <textarea id="cfg-niche" rows="2" class="w-full px-3 py-2 rounded-xl bg-obsidian-950 border border-slate-700 text-xs text-white focus:outline-none focus:ring-2 focus:ring-gold-500">${escapeHtmlText(sk.nicheVoice)}</textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Aturan Caption, CTA &amp; Hashtag</label>
+                <textarea id="cfg-caption-rules" rows="2" class="w-full px-3 py-2 rounded-xl bg-obsidian-950 border border-slate-700 text-xs text-white focus:outline-none focus:ring-2 focus:ring-gold-500">${escapeHtmlText(sk.captionRules)}</textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Aturan Visual Prompt</label>
+                <textarea id="cfg-visual-rules" rows="2" class="w-full px-3 py-2 rounded-xl bg-obsidian-950 border border-slate-700 text-xs text-white focus:outline-none focus:ring-2 focus:ring-gold-500">${escapeHtmlText(sk.visualRules)}</textarea>
+              </div>
+            </div>
+
+            <!-- Right: Generate Full Content Package -->
+            <div class="surface-card rounded-3xl p-6 space-y-4 flex flex-col justify-between">
+              <div class="space-y-4">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-wolfblue-400">2 • GENERATOR PAKET KONTEN</span>
+                  <h4 class="text-base font-extrabold text-white mt-0.5">Buat Paket Konten Otomatis</h4>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Topik Konten Instagram</label>
+                  <input id="pkg-topic" type="text" value="${escapeHtmlAttr(pkg.topic)}" placeholder="Masukkan topik konten..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-wolfblue-500">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Format Konten</label>
+                    <select id="pkg-format" class="w-full px-3 py-2.5 rounded-xl bg-obsidian-950 border border-slate-700 text-xs text-white">
+                      <option value="Carousel" ${pkg.format === 'Carousel' ? 'selected' : ''}>Carousel</option>
+                      <option value="Reels" ${pkg.format === 'Reels' ? 'selected' : ''}>Reels</option>
+                      <option value="Single Feed" ${pkg.format === 'Single Feed' ? 'selected' : ''}>Single Feed</option>
+                      <option value="Story" ${pkg.format === 'Story' ? 'selected' : ''}>Story</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Jadwal Tayang</label>
+                    <input id="pkg-schedule" type="text" value="${escapeHtmlAttr(pkg.scheduleSlot)}" class="w-full px-3 py-2.5 rounded-xl bg-obsidian-950 border border-slate-700 text-xs text-white">
+                  </div>
+                </div>
+
+                <button onclick="generateContentPackage()" id="btn-generate-pkg" class="w-full py-3 rounded-2xl bg-wolfblue-500 hover:bg-wolfblue-400 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-wolfblue-500/20 transition">
+                  ⚡ Generate Paket Konten (Hook, Caption, Hashtag, Jadwal &amp; Prompt)
+                </button>
+
+                <!-- Preview Generated Package -->
+                <div class="p-4 rounded-2xl bg-obsidian-950/95 border border-slate-800 space-y-2.5 text-xs">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-gold-400">Hook Pembuka:</span>
+                    <span class="px-2 py-0.5 rounded bg-obsidian-850 text-wolfblue-400 text-[10px] font-bold">${pkg.format} • ${pkg.scheduleSlot}</span>
+                  </div>
+                  <p class="text-white font-semibold">${escapeHtmlText(pkg.hook)}</p>
+
+                  <div>
+                    <span class="font-bold text-wolfblue-400 block mb-0.5">Caption:</span>
+                    <p class="text-slate-200 whitespace-pre-line leading-relaxed">${escapeHtmlText(pkg.caption)}</p>
+                  </div>
+
+                  <div>
+                    <span class="font-bold text-gold-400">Hashtags: </span>
+                    <span class="text-wolfblue-400 font-medium">${escapeHtmlText(pkg.hashtags)}</span>
+                  </div>
+
+                  <div>
+                    <span class="font-bold text-gold-400">Visual Prompt: </span>
+                    <span class="text-slate-400">${escapeHtmlText(pkg.visualPrompt)}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-3 flex flex-wrap gap-2">
+                <button onclick="pushPackageToCeoCheck()" class="flex-1 py-2.5 px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 text-xs font-extrabold transition">
+                  ✅ Kirim ke CEO Check
+                </button>
+                <button onclick="copyPackageToClipboard()" class="py-2.5 px-4 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-slate-200 border border-slate-700 text-xs font-bold transition">
+                  📋 Salin Paket
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Auto-Post Queue & Graph API Simulation -->
+          <div class="surface-card rounded-3xl p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-gold-400">3 • SIMULASI AUTO-POST INSTAGRAM</span>
+                <h4 class="text-base font-extrabold text-white mt-0.5">Antrean Publikasi (${sk.igHandle})</h4>
+              </div>
+              <span class="text-xs text-slate-400">ID Akun: <code class="text-wolfblue-400">${sk.igUserId}</code></span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-800 text-[11px] font-bold uppercase text-slate-400">
+                    <th class="py-3 px-4">Judul Paket</th>
+                    <th class="py-3 px-3">Format</th>
+                    <th class="py-3 px-3">Jadwal</th>
+                    <th class="py-3 px-3">Status Pipeline</th>
+                    <th class="py-3 px-4 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/80 text-xs">
+                  ${appState.ceoQueue.map(item => `
+                    <tr class="hover:bg-obsidian-950/60 transition">
+                      <td class="py-3.5 px-4 font-bold text-white">${escapeHtmlText(item.title)}</td>
+                      <td class="py-3.5 px-3 text-wolfblue-400 font-semibold">${item.format}</td>
+                      <td class="py-3.5 px-3 text-slate-400">${item.schedule}</td>
+                      <td class="py-3.5 px-3">
+                        <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${
+                          item.status === 'published'
+                            ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                            : item.status === 'approved'
+                            ? 'bg-wolfblue-500/15 text-wolfblue-400 border border-wolfblue-500/30'
+                            : 'bg-gold-500/15 text-gold-400 border border-gold-500/30'
+                        }">${item.autoPostStatus}</span>
+                      </td>
+                      <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                        ${
+                          item.status === 'pending'
+                            ? `<button onclick="approveCeoItem('${item.id}')" class="px-3 py-1.5 rounded-lg bg-gold-500 text-obsidian-950 font-extrabold">Approve</button>`
+                            : item.status === 'approved'
+                            ? `<button onclick="runSimulatedAutoPost('${item.id}')" class="px-3 py-1.5 rounded-lg bg-wolfblue-500 text-white font-extrabold">Auto-Post</button>`
+                            : `<span class="text-emerald-400 font-bold">Tayang ✓</span>`
+                        }
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleAutoPostPipeline(active) {
+      appState.agentSkill.autoPostEnabled = active;
+      updateHeaderMeta();
+      showToast(active ? 'Auto-Post Pipeline diaktifkan.' : 'Auto-Post Pipeline dijeda.');
+    }
+
+    function saveAgentSkillSettings() {
+      appState.agentSkill.skillName = document.getElementById('cfg-skill-name').value.trim() || appState.agentSkill.skillName;
+      appState.agentSkill.igHandle = document.getElementById('cfg-ig-handle').value.trim() || appState.agentSkill.igHandle;
+      appState.agentSkill.persona = document.getElementById('cfg-persona').value.trim() || appState.agentSkill.persona;
+      appState.agentSkill.nicheVoice = document.getElementById('cfg-niche').value.trim() || appState.agentSkill.nicheVoice;
+      appState.agentSkill.captionRules = document.getElementById('cfg-caption-rules').value.trim() || appState.agentSkill.captionRules;
+      appState.agentSkill.visualRules = document.getElementById('cfg-visual-rules').value.trim() || appState.agentSkill.visualRules;
+      updateHeaderMeta();
+      showToast('Pengaturan Instagram Agent Skill berhasil disimpan!');
+    }
+
+    async function generateContentPackage() {
+      saveAgentSkillSettings();
+      const topic = document.getElementById('pkg-topic').value.trim();
+      const format = document.getElementById('pkg-format').value;
+      const scheduleSlot = document.getElementById('pkg-schedule').value.trim() || 'Besok, 18:30 WIB';
+
+      if (!topic) {
+        showToast('Silakan masukkan topik konten terlebih dahulu.');
+        return;
+      }
+
+      const btn = document.getElementById('btn-generate-pkg');
+      btn.disabled = true;
+      btn.textContent = '⏳ Agent Skill sedang meracik paket konten...';
+
+      const prompt = `Buat paket postingan Instagram format ${format} untuk jadwal ${scheduleSlot} dengan topik: "${topic}".
+Gunakan format persis:
+HOOK: [1 kalimat hook kuat]
+CAPTION: [caption lengkap]
+HASHTAGS: [4-6 hashtag]
+VISUAL_PROMPT: [prompt visual detail]`;
+
+      const aiResponse = await callGeminiAPI(prompt);
+
+      if (aiResponse) {
+        const hookMatch = aiResponse.match(/HOOK:\s*(.+)/i);
+        const capMatch = aiResponse.match(/CAPTION:\s*([\s\S]*?)(?=\nHASHTAGS:|\nVISUAL_PROMPT:|$)/i);
+        const hashMatch = aiResponse.match(/HASHTAGS:\s*(.+)/i);
+        const visMatch = aiResponse.match(/VISUAL_PROMPT:\s*([\s\S]*)/i);
+
+        appState.generatedPackage = {
+          topic,
+          format,
+          scheduleSlot,
+          hook: hookMatch ? hookMatch[1].trim() : `Wajib tahu! Panduan "${topic}" untuk area Jabodetabek.`,
+          caption: capMatch ? capMatch[1].trim() : aiResponse,
+          hashtags: hashMatch ? hashMatch[1].trim() : '#A18LinTang #MitraMultigunaJabodetabek #MerintisBerkembangMaju',
+          visualPrompt: visMatch ? visMatch[1].trim() : appState.agentSkill.visualRules,
+          status: 'Siap Kirim ke CEO Check'
+        };
+      } else {
+        appState.generatedPackage = createFallbackPackage(topic, format, scheduleSlot);
+      }
+
+      btn.disabled = false;
+      btn.textContent = '⚡ Generate Paket Konten (Hook, Caption, Hashtag, Jadwal & Prompt)';
+      renderTabView();
+      showToast('Paket konten Instagram berhasil digenerate!');
+    }
+
+    function pushPackageToCeoCheck() {
+      const pkg = appState.generatedPackage;
+      appState.ceoQueue.unshift({
+        id: 'ceo-' + Date.now(),
+        title: pkg.topic,
+        format: pkg.format,
+        agent: appState.agentSkill.skillName,
+        schedule: pkg.scheduleSlot,
+        caption: pkg.caption,
+        hashtags: pkg.hashtags,
+        visualPrompt: pkg.visualPrompt,
+        autoPostStatus: 'Menunggu Approval CEO',
+        status: 'pending'
+      });
+      renderSidebar();
+      showToast(`Paket "${pkg.topic}" dikirim ke menu CEO Check!`);
+    }
+
+    function copyPackageToClipboard() {
+      const pkg = appState.generatedPackage;
+      const text = `HOOK:\n${pkg.hook}\n\nCAPTION:\n${pkg.caption}\n\nHASHTAGS:\n${pkg.hashtags}\n\nJADWAL:\n${pkg.scheduleSlot}\n\nVISUAL PROMPT:\n${pkg.visualPrompt}`;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Paket konten disalin ke clipboard!');
+    }
+
+    // 6. MY CONTENT
+    function viewMyContent() {
+      const filters = ['Semua', 'Menunggu Review', 'Terjadwal', 'Tayang'];
+      const list = appState.contentFilter === 'Semua'
+        ? appState.contents
+        : appState.contents.filter(c => c.status === appState.contentFilter);
+
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-xl font-extrabold text-white">My Content</h3>
+              <p class="text-xs sm:text-sm text-slate-400">Daftar seluruh konten A18 Lin-Tang &amp; status publikasinya</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${filters.map(f => `
+                <button onclick="setContentFilter('${f}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+                  appState.contentFilter === f ? 'bg-gold-500 text-obsidian-950' : 'surface-card text-slate-300 hover:border-gold-500/40'
+                }">${f}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="surface-card rounded-3xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-800 bg-obsidian-950/70 text-[11px] font-bold uppercase text-slate-400">
+                    <th class="py-3.5 px-5">Judul Konten</th>
+                    <th class="py-3.5 px-4">Format</th>
+                    <th class="py-3.5 px-4">Status</th>
+                    <th class="py-3.5 px-4">Tanggal</th>
+                    <th class="py-3.5 px-4">Likes</th>
+                    <th class="py-3.5 px-5">Leads DM</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/80 text-sm">
+                  ${list.map(row => {
+                    const badge =
+                      row.status === 'Tayang'
+                        ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                        : row.status === 'Terjadwal'
+                        ? 'bg-wolfblue-500/15 text-wolfblue-400 border border-wolfblue-500/30'
+                        : 'bg-gold-500/15 text-gold-400 border border-gold-500/30';
+                    return `
+                      <tr class="hover:bg-obsidian-950/60 transition">
+                        <td class="py-3.5 px-5 font-semibold text-white">${escapeHtmlText(row.title)}</td>
+                        <td class="py-3.5 px-4 text-xs font-bold text-wolfblue-400">${row.format}</td>
+                        <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${badge}">${row.status}</span></td>
+                        <td class="py-3.5 px-4 text-xs text-slate-400">${row.date}</td>
+                        <td class="py-3.5 px-4 text-xs font-semibold text-slate-200">${row.likes}</td>
+                        <td class="py-3.5 px-5 text-xs font-bold text-gold-400">${row.leads}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setContentFilter(filterName) {
+      appState.contentFilter = filterName;
+      renderTabView();
+    }
+
+    // 7. WHATSAPP CENTER
+    function viewWhatsappCenter() {
+      const current = appState.whatsappLeads.find(l => l.id === appState.selectedLeadId) || appState.whatsappLeads[0];
+      return `
+        <div class="space-y-4">
+          <div>
+            <h3 class="text-xl font-extrabold text-white">WhatsApp Center</h3>
+            <p class="text-xs sm:text-sm text-slate-400">Kelola prospek dari Instagram Auto-DM untuk tim PT. Mitra Multiguna Jabodetabek.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div class="surface-card rounded-3xl p-4 space-y-2.5">
+              <p class="text-xs font-bold uppercase text-slate-400 px-2">Daftar Kontak (${appState.whatsappLeads.length})</p>
+              ${appState.whatsappLeads.map(lead => `
+                <button onclick="selectWaLead('${lead.id}')" class="w-full text-left p-3.5 rounded-2xl border transition ${
+                  lead.id === current.id ? 'bg-gold-500/10 border-gold-500/50' : 'bg-obsidian-950/75 border-slate-800 hover:bg-obsidian-850'
+                }">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-sm text-white">${lead.name}</span>
+                    <span class="text-[10px] text-slate-400">${lead.time}</span>
+                  </div>
+                  <p class="text-xs text-wolfblue-400 font-medium">${lead.igHandle} • Keyword: "${lead.keyword}"</p>
+                  <p class="text-xs text-slate-400 line-clamp-1 mt-1">${lead.message}</p>
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="lg:col-span-2 surface-card rounded-3xl p-5 flex flex-col justify-between min-h-[350px]">
+              <div>
+                <div class="flex items-center justify-between pb-3.5 border-b border-slate-800">
+                  <div>
+                    <h4 class="font-bold text-base text-white">${current.name} <span class="text-xs font-normal text-slate-400">(${current.igHandle})</span></h4>
+                    <p class="text-xs text-gold-400 font-medium">Sumber: Instagram Auto-DM ("${current.keyword}")</p>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-wolfblue-500/15 text-wolfblue-400 text-xs font-bold">${current.status}</span>
+                </div>
+
+                <div id="wa-thread" class="py-5 space-y-3">
+                  <div class="max-w-md bg-obsidian-850 border border-slate-700/70 rounded-2xl rounded-tl-xs p-3.5 text-xs sm:text-sm text-slate-200">
+                    ${current.message}
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-2.5 pt-3 border-t border-slate-800">
+                <div class="flex flex-wrap gap-1.5">
+                  <button onclick="useWaSnippet('Halo Kak ${current.name}! Terima kasih sudah terhubung dengan A18 Lin-Tang (PT. Mitra Multiguna Jabodetabek). Berikut informasi lengkapnya ya 😊')" class="px-2.5 py-1 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-gold-400 text-[11px] font-semibold border border-gold-500/25">
+                    📋 Template Info Layanan
+                  </button>
+                  <button onclick="useWaSnippet('Kak ${current.name}, apakah ingin kami bantu jadwalkan sesi konsultasi singkat hari ini?')" class="px-2.5 py-1 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-wolfblue-400 text-[11px] font-semibold border border-wolfblue-500/25">
+                    📅 Template Jadwal
+                  </button>
+                </div>
+                <form onsubmit="submitWaReply(event)" class="flex gap-2">
+                  <input id="wa-input" type="text" required placeholder="Tulis balasan WhatsApp..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-gold-500">
+                  <button type="submit" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 text-xs font-extrabold">Kirim</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectWaLead(id) {
+      appState.selectedLeadId = id;
+      renderTabView();
+    }
+
+    function useWaSnippet(text) {
+      document.getElementById('wa-input').value = text;
+    }
+
+    function submitWaReply(e) {
+      e.preventDefault();
+      const input = document.getElementById('wa-input');
+      const thread = document.getElementById('wa-thread');
+      if (!input.value.trim()) return;
+      const bubble = document.createElement('div');
+      bubble.className = 'max-w-md ml-auto bg-wolfblue-500 text-white rounded-2xl rounded-tr-xs p-3.5 text-xs sm:text-sm font-medium';
+      bubble.textContent = input.value;
+      thread.appendChild(bubble);
+      input.value = '';
+      showToast('Balasan WhatsApp terkirim!');
+    }
+
+    // 8. REVIEWS
+    function viewReviews() {
+      return `
+        <div class="space-y-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-xl font-extrabold text-white">Reviews &amp; Testimoni</h3>
+              <p class="text-xs sm:text-sm text-slate-400">Ulasan audiens &amp; nasabah PT. Mitra Multiguna Jabodetabek</p>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-xl bg-gold-500/15 text-gold-400 border border-gold-500/35 text-xs font-extrabold">⭐ 4.9 / 5.0</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            ${appState.reviews.map(r => `
+              <div class="surface-card rounded-3xl p-6 space-y-3">
+                <div class="text-gold-400 text-sm">${'★'.repeat(r.rating)}</div>
+                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">"${r.text}"</p>
+                <div class="pt-2 border-t border-slate-800">
+                  <p class="font-bold text-sm text-white">${r.name}</p>
+                  <p class="text-xs text-slate-400">${r.role}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // 9. AI WORKSPACE: TEAM
+    function viewTeam() {
+      return `
+        <div class="space-y-5">
+          <div>
+            <h3 class="text-xl font-extrabold text-white">AI Workspace — Team</h3>
+            <p class="text-xs sm:text-sm text-slate-400">Kelola agen AI yang mendukung alur konten &amp; otomasi A18 Lin-Tang.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${appState.aiAgents.map((agent, idx) => `
+              <div class="surface-card rounded-3xl p-6 flex flex-col justify-between gap-4">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <span class="px-2.5 py-1 rounded-lg bg-gold-500/15 text-gold-400 text-[11px] font-bold">AGENT #${idx + 1}</span>
+                    <h4 class="font-extrabold text-lg text-white mt-2">${agent.name}</h4>
+                    <p class="text-xs font-semibold text-wolfblue-400">${agent.role}</p>
+                  </div>
+                  <button onclick="toggleAgentStatus(${idx})" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
+                    agent.active ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-obsidian-850 text-slate-400 border border-slate-700'
+                  }">
+                    ${agent.active ? '● Aktif' : '○ Nonaktif'}
+                  </button>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-obsidian-950/90 border border-slate-800 text-xs text-slate-300">
+                  <strong class="text-white">Keahlian:</strong> ${agent.skill}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleAgentStatus(idx) {
+      appState.aiAgents[idx].active = !appState.aiAgents[idx].active;
+      showToast(`Status ${appState.aiAgents[idx].name} diperbarui.`);
+      renderTabView();
+    }
+
+    // 10. AI WORKSPACE: TO-DO
+    function viewTodo() {
+      return `
+        <div class="max-w-3xl space-y-5">
+          <div>
+            <h3 class="text-xl font-extrabold text-white">AI Workspace — To-do</h3>
+            <p class="text-xs sm:text-sm text-slate-400">Daftar tugas harian produksi konten &amp; otomasi.</p>
+          </div>
+
+          <form onsubmit="handleAddTodo(event)" class="flex gap-2">
+            <input id="todo-input" type="text" required placeholder="Tambah tugas baru..." class="flex-1 px-4 py-3 rounded-2xl bg-obsidian-900 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-gold-500">
+            <button type="submit" class="px-5 py-3 rounded-2xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 text-xs font-extrabold">+ Tambah</button>
+          </form>
+
+          <div class="surface-card rounded-3xl divide-y divide-slate-800/80">
+            ${appState.todos.map(t => `
+              <label class="flex items-center gap-3.5 p-4 cursor-pointer hover:bg-obsidian-950/50 transition">
+                <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTodoItem(${t.id})" class="w-4 h-4 accent-gold-500 rounded">
+                <span class="text-sm ${t.done ? 'line-through text-slate-500' : 'text-white font-medium'}">${escapeHtmlText(t.text)}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleAddTodo(e) {
+      e.preventDefault();
+      const input = document.getElementById('todo-input');
+      if (!input.value.trim()) return;
+      appState.todos.unshift({ id: Date.now(), text: input.value.trim(), done: false });
+      renderTabView();
+    }
+
+    function toggleTodoItem(id) {
+      const target = appState.todos.find(t => t.id === id);
+      if (target) target.done = !target.done;
+      renderTabView();
+    }
+
+    // 11. AI WORKSPACE: SCRIPTS
+    function viewScripts() {
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="surface-card rounded-3xl p-6 space-y-4">
+            <div>
+              <span class="px-2.5 py-1 rounded-lg bg-gold-500/15 text-gold-400 text-[11px] font-bold">GEMINI AI SCRIPT WRITER</span>
+              <h3 class="text-xl font-extrabold text-white mt-2">Scripts Generator</h3>
+              <p class="text-xs text-slate-400">Buat naskah Reels, slide Carousel, atau caption sesuai karakter A18 Lin-Tang.</p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Topik Konten</label>
+              <input id="script-topic" type="text" placeholder="Contoh: Tips mengelola anggaran usaha agar tetap berkembang di Jabodetabek" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-slate-700 text-sm text-white">
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Format</label>
+                <select id="script-format" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-slate-700 text-xs text-white">
+                  <option value="Naskah Reels (Hook - Isi - CTA)">Naskah Reels</option>
+                  <option value="Carousel Edukasi 5 Slide">Carousel 5 Slide</option>
+                  <option value="Caption Storytelling + CTA">Caption Storytelling</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Gaya Bahasa</label>
+                <select id="script-tone" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-slate-700 text-xs text-white">
+                  <option value="Profesional, ramah & solutif">Profesional &amp; Solutif</option>
+                  <option value="Tegas & terpercaya">Tegas &amp; Terpercaya</option>
+                  <option value="Santai & edukatif">Santai &amp; Edukatif</option>
+                </select>
+              </div>
+            </div>
+
+            <button onclick="runScriptBuilder()" id="btn-script-run" class="w-full py-3 rounded-2xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 text-sm font-extrabold shadow-md transition">
+              ✨ Generate Naskah AI
+            </button>
+          </div>
+
+          <div class="surface-card rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h4 class="font-bold text-sm text-white">Hasil Naskah</h4>
+                <button onclick="copyScriptText()" class="px-3 py-1 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-xs font-semibold text-gold-400 border border-slate-700">📋 Salin</button>
+              </div>
+              <div id="script-result-box" class="p-4 rounded-2xl bg-obsidian-950/90 border border-slate-800 min-h-[260px] text-xs sm:text-sm text-slate-200 whitespace-pre-line leading-relaxed">
+                ${escapeHtmlText(appState.scriptResult || 'Masukkan topik di sebelah kiri lalu klik "Generate Naskah AI".')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function runScriptBuilder() {
+      const topic = document.getElementById('script-topic').value.trim();
+      if (!topic) {
+        showToast('Masukkan topik terlebih dahulu.');
+        return;
+      }
+      const format = document.getElementById('script-format').value;
+      const tone = document.getElementById('script-tone').value;
+      const btn = document.getElementById('btn-script-run');
+      const box = document.getElementById('script-result-box');
+
+      btn.disabled = true;
+      btn.textContent = '⏳ Membuat naskah...';
+      box.textContent = 'Sedang menyusun naskah...';
+
+      const prompt = `Buatkan ${format} untuk akun Instagram A18 Lin-Tang (PT. Mitra Multiguna Jabodetabek) dengan gaya ${tone} mengenai topik: "${topic}". Sertakan HOOK pembuka, isi utama, dan CTA ajakan komen kata kunci "INFO".`;
+      const aiText = await callGeminiAPI(prompt);
+      const finalOutput = aiText || createFallbackPackage(topic, format, 'Terjadwal').caption;
+
+      appState.scriptResult = finalOutput;
+      box.textContent = finalOutput;
+      btn.disabled = false;
+      btn.textContent = '✨ Generate Naskah AI';
+      showToast('Naskah berhasil dibuat!');
+    }
+
+    function copyScriptText() {
+      const text = document.getElementById('script-result-box')?.textContent || '';
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Naskah disalin ke clipboard!');
+    }
+
+    // 12. AI WORKSPACE: EDITOR & THUMBNAIL
+    function viewEditor() {
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="surface-card rounded-3xl p-6 space-y-4">
+            <h3 class="text-xl font-extrabold text-white">Editor &amp; Thumbnail</h3>
+            <p class="text-xs text-slate-400">Pratinjau cover konten dengan logo A18 Lin-Tang &amp; nuansa midnight obsidian + emas/biru metalik.</p>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Judul Cover / Thumbnail</label>
+              <input id="ed-title" oninput="syncEditorPreview()" type="text" value="SOLUSI TERPERCAYA JABODETABEK" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-slate-700 text-sm text-white">
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Subjudul / Tagline</label>
+              <input id="ed-sub" oninput="syncEditorPreview()" type="text" value="PT. Mitra Multiguna Jabodetabek • Merintis, Berkembang, Maju" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-slate-700 text-sm text-white">
+            </div>
+
+            <button onclick="requestVisualPromptAi()" id="btn-ed-ai" class="w-full py-2.5 rounded-xl bg-wolfblue-500 hover:bg-wolfblue-400 text-white text-xs font-extrabold">
+              🎨 Minta AI Saran Visual &amp; Prompt Gambar
+            </button>
+
+            <div id="ed-ai-output" class="p-3.5 rounded-2xl bg-obsidian-950/90 border border-slate-800 text-xs text-slate-300 whitespace-pre-line">
+              ${escapeHtmlText(appState.editorAiResult || 'Klik tombol di atas untuk mendapatkan saran komposisi visual & prompt gambar.')}
+            </div>
+          </div>
+
+          <div class="surface-card rounded-3xl p-6 flex flex-col items-center justify-center">
+            <div id="ed-canvas" class="w-full max-w-xs aspect-[4/5] hero-card rounded-3xl p-7 text-white flex flex-col justify-between shadow-2xl">
+              <div class="flex items-center justify-between gap-2">
+                <span id="ed-preview-sub" class="px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-400 text-[10px] font-bold truncate">PT. Mitra Multiguna Jabodetabek • Merintis, Berkembang, Maju</span>
+                <img src="https://301029.jpg" alt="A18 Logo" onerror="applyLogoFallback(this)" class="w-9 h-9 rounded-xl object-cover border border-gold-500/60 bg-obsidian-950 shrink-0">
+              </div>
+
+              <h4 id="ed-preview-title" class="text-2xl sm:text-3xl font-black leading-tight tracking-tight text-white">SOLUSI TERPERCAYA JABODETABEK</h4>
+
+              <div class="flex items-center justify-between text-xs text-slate-300 border-t border-slate-800 pt-3">
+                <span class="text-wolfblue-400 font-semibold">${appState.agentSkill.igHandle}</span>
+                <span class="text-gold-400 font-bold">A18 Lin-Tang</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function syncEditorPreview() {
+      document.getElementById('ed-preview-title').textContent = document.getElementById('ed-title').value;
+      document.getElementById('ed-preview-sub').textContent = document.getElementById('ed-sub').value;
+    }
+
+    async function requestVisualPromptAi() {
+      const title = document.getElementById('ed-title').value;
+      const btn = document.getElementById('btn-ed-ai');
+      btn.disabled = true;
+      btn.textContent = '⏳ Merancang prompt visual...';
+      const res = await callGeminiAPI(`Berikan saran tata letak cover Instagram dan 1 prompt visual AI bertema midnight obsidian (#070B14), emas (#F5B82E), dan biru metalik (#0EA5E9) untuk judul: "${title}".`);
+      const text = res || `Saran Visual A18 Lin-Tang:\n- Latar gelap midnight obsidian (#070B14) dengan aksen cahaya biru metalik (#0EA5E9).\n- Judul utama "${title}" menonjol dengan aksen emas (#F5B82E) dan logo A18 Lin-Tang.\n- Prompt AI: Dark obsidian editorial poster with metallic cyan-blue waves and golden wolf crest, high contrast, 4:5.`;
+      appState.editorAiResult = text;
+      document.getElementById('ed-ai-output').textContent = text;
+      btn.disabled = false;
+      btn.textContent = '🎨 Minta AI Saran Visual & Prompt Gambar';
+    }
+
+    // 13. AI WORKSPACE: CREATOR RESEARCH
+    function viewResearch() {
+      return `
+        <div class="max-w-4xl space-y-5">
+          <div>
+            <h3 class="text-xl font-extrabold text-white">Creator Research</h3>
+            <p class="text-xs sm:text-sm text-slate-400">Eksplorasi ide topik &amp; hook konten untuk audiens Jabodetabek.</p>
+          </div>
+
+          <form onsubmit="runResearchQuery(event)" class="flex flex-col sm:flex-row gap-2.5">
+            <input id="res-input" type="text" required placeholder="Masukkan kata kunci riset (misal: Pembiayaan Usaha, Arus Kas, Jabodetabek)..." class="flex-1 px-4 py-3 rounded-2xl bg-obsidian-900 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-gold-500">
+            <button type="submit" id="btn-res-run" class="px-6 py-3 rounded-2xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 text-xs font-extrabold shrink-0">
+              🔍 Riset Topik
+            </button>
+          </form>
+
+          <div id="res-output" class="surface-card rounded-3xl p-6 text-xs sm:text-sm text-slate-200 whitespace-pre-line leading-relaxed min-h-[240px]">
+            ${escapeHtmlText(appState.researchResult || 'Masukkan kata kunci di atas untuk mendapatkan ide topik & hook dari AI.')}
+          </div>
+        </div>
+      `;
+    }
+
+    async function runResearchQuery(e) {
+      e.preventDefault();
+      const kw = document.getElementById('res-input').value.trim();
+      const btn = document.getElementById('btn-res-run');
+      const out = document.getElementById('res-output');
+      btn.disabled = true;
+      btn.textContent = '⏳ Meriset topik...';
+      out.textContent = 'Sedang menyusun ide topik...';
+      const res = await callGeminiAPI(`Berikan 4 ide konten Instagram untuk A18 Lin-Tang (PT. Mitra Multiguna Jabodetabek) terkait topik "${kw}", lengkap dengan Hook pembuka dan format (Reels/Carousel).`);
+      const text = res || `Ide Riset "${kw}" — A18 Lin-Tang:\n\n1. [Carousel] 4 Hal Penting Sebelum Mengambil Pembiayaan Usaha\n   Hook: "Jangan lewatkan 4 ceklis ini sebelum melangkah!"\n\n2. [Reels] Mengatur Arus Kas Biar Usaha Tetap Maju\n   Hook: "Arus kas sehat bikin usaha makin siap berkembang."\n\n3. [Reels] Panduan Cepat untuk Pelaku Usaha Jabodetabek\n   Hook: "Butuh alur yang jelas & terpercaya di Jabodetabek? Simak ini."\n\n4. [Single Feed] Profil Layanan PT. Mitra Multiguna Jabodetabek\n   Hook: "Merintis, berkembang, dan maju bersama tim yang tepat."`;
+      appState.researchResult = text;
+      out.textContent = text;
+      btn.disabled = false;
+      btn.textContent = '🔍 Riset Topik';
+    }
+
+    // 14. SETTINGS: AUTO-DM
+    function viewAutoDm() {
+      return `
+        <div class="space-y-5">
+          <div>
+            <h3 class="text-xl font-extrabold text-white">Settings — Auto-DM</h3>
+            <p class="text-xs sm:text-sm text-slate-400">Atur balasan otomatis Instagram berdasarkan kata kunci komentar/DM.</p>
+          </div>
+
+          <form onsubmit="handleAddAutoDm(event)" class="surface-card rounded-3xl p-5 grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Kata Kunci</label>
+              <input id="dm-kw" type="text" required placeholder="Contoh: SIMULASI" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-slate-700 text-sm text-white uppercase">
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Pesan Balasan Otomatis</label>
+              <input id="dm-msg" type="text" required placeholder="Halo Kak! Info lengkap A18 Lin-Tang sudah kami siapkan..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-slate-700 text-sm text-white">
+            </div>
+            <button type="submit" class="py-2.5 px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 text-xs font-extrabold">
+              + Tambah Aturan
+            </button>
+          </form>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            ${appState.autoDmRules.map((rule, idx) => `
+              <div class="surface-card rounded-3xl p-5 flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="px-3 py-1 rounded-xl bg-gold-500/15 text-gold-400 border border-gold-500/35 text-xs font-extrabold">Keyword: "${rule.keyword}"</span>
+                    <button onclick="toggleAutoDmItem(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${
+                      rule.active ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-obsidian-850 text-slate-400'
+                    }">${rule.active ? 'Aktif' : 'Nonaktif'}</button>
+                  </div>
+                  <p class="text-[11px] text-slate-400 mb-2">${rule.trigger}</p>
+                  <div class="p-3 rounded-2xl bg-obsidian-950/90 border border-slate-800 text-xs text-slate-200 leading-relaxed">
+                    "${escapeHtmlText(rule.reply)}"
+                  </div>
+                </div>
+                <div class="flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-slate-800">
+                  <span>Terkirim: <strong class="text-white">${rule.hits}x</strong></span>
+                  <span class="text-wolfblue-400 font-semibold">IG Webhook Ready</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleAddAutoDm(e) {
+      e.preventDefault();
+      const kw = document.getElementById('dm-kw').value.trim().toUpperCase();
+      const msg = document.getElementById('dm-msg').value.trim();
+      if (!kw || !msg) return;
+      appState.autoDmRules.unshift({
+        id: 'dm-' + Date.now(),
+        keyword: kw,
+        trigger: 'Komentar Postingan & Reels',
+        reply: msg,
+        active: true,
+        hits: 0
+      });
+      showToast(`Aturan Auto-DM untuk kata kunci "${kw}" ditambahkan!`);
+      renderTabView();
+    }
+
+    function toggleAutoDmItem(idx) {
+      appState.autoDmRules[idx].active = !appState.autoDmRules[idx].active;
+      showToast(`Status Auto-DM "${appState.autoDmRules[idx].keyword}" diperbarui.`);
+      renderTabView();
+    }
+
+    // ==================== NEW PROJECT MODAL ====================
+    function openNewProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeNewProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function autoFillProjectWithAI() {
+      const titleEl = document.getElementById('proj-title');
+      const capEl = document.getElementById('proj-caption');
+      const btn = document.getElementById('btn-autofill-proj');
+      const topic = titleEl.value.trim() || 'Solusi pembiayaan & edukasi finansial Jabodetabek';
+      if (!titleEl.value.trim()) titleEl.value = topic;
+
+      btn.disabled = true;
+      btn.textContent = '⏳ Membuat...';
+      const aiText = await callGeminiAPI(`Buatkan 1 caption Instagram singkat & terpercaya untuk A18 Lin-Tang (PT. Mitra Multiguna Jabodetabek) dengan ajakan komen kata kunci "INFO" tentang topik: "${topic}".`);
+      capEl.value = aiText ? aiText.replace(/\*\*/g, '') : createFallbackPackage(topic, 'Carousel', 'Terjadwal').caption;
+      btn.disabled = false;
+      btn.textContent = '✨ Buatkan Caption AI';
+    }
+
+    function handleCreateProject(e) {
+      e.preventDefault();
+      const title = document.getElementById('proj-title').value.trim();
+      const format = document.getElementById('proj-format').value;
+      const day = document.getElementById('proj-day').value;
+      const caption = document.getElementById('proj-caption').value.trim() || createFallbackPackage(title, format, `${day}, 18:30 WIB`).caption;
+
+      appState.ceoQueue.unshift({
+        id: 'ceo-' + Date.now(),
+        title,
+        format,
+        agent: appState.agentSkill.skillName,
+        schedule: `${day}, 18:30 WIB`,
+        caption,
+        hashtags: '#A18LinTang #MitraMultigunaJabodetabek',
+        visualPrompt: appState.agentSkill.visualRules,
+        autoPostStatus: 'Menunggu Approval CEO',
+        status: 'pending'
+      });
+
+      appState.schedules.push({
+        id: Date.now(),
+        day,
+        time: '18:30',
+        title,
+        format,
+        status: 'Draft'
+      });
+
+      appState.contents.unshift({
+        id: Date.now(),
+        title,
+        format,
+        status: 'Menunggu Review',
+        date: '03 Des 2026',
+        likes: '-',
+        leads: '-'
+      });
+
+      document.getElementById('proj-title').value = '';
+      document.getElementById('proj-caption').value = '';
+      closeNewProjectModal();
+      renderSidebar();
+      renderTabView();
+      showToast(`Proyek "${title}" ditambahkan ke CEO Check & jadwal ${day}!`);
+    }
+
+    // ==================== AI ASSISTANT DRAWER ====================
+    function openAiDrawer() {
+      const drawer = document.getElementById('ai-drawer');
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+    }
+
+    function closeAiDrawer() {
+      const drawer = document.getElementById('ai-drawer');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+    }
+
+    function quickAiPrompt(promptText) {
+      document.getElementById('ai-chat-input').value = promptText;
+      sendAiChat(new Event('submit'));
+    }
+
+    async function sendAiChat(e) {
+      e.preventDefault();
+      const input = document.getElementById('ai-chat-input');
+      const box = document.getElementById('ai-chat-messages');
+      const query = input.value.trim();
+      if (!query) return;
+
+      const userMsg = document.createElement('div');
+      userMsg.className = 'bg-gold-500 text-obsidian-950 font-semibold rounded-2xl rounded-tr-xs p-3.5 text-xs sm:text-sm ml-8 shadow-2xs';
+      userMsg.textContent = query;
+      box.appendChild(userMsg);
+      input.value = '';
+      box.scrollTop = box.scrollHeight;
+
+      const botMsg = document.createElement('div');
+      botMsg.className = 'bg-obsidian-850 border border-slate-700/70 rounded-2xl rounded-tl-xs p-3.5 text-xs sm:text-sm text-slate-200 mr-6 shadow-2xs whitespace-pre-line';
+      botMsg.textContent = '🐺 A18 Lin-Tang AI sedang meracik respons...';
+      box.appendChild(botMsg);
+      box.scrollTop = box.scrollHeight;
+
+      const reply = await callGeminiAPI(query);
+      botMsg.textContent = reply || `🐺 **[A18 Lin-Tang AI Assistant]**\nUntuk topik "${query}", gunakan pembuka yang jelas dan relevan dengan audiens Jabodetabek, sertakan poin manfaat yang mudah dicerna, serta ajak audiens berkomentar kata kunci "INFO" untuk memicu Auto-DM.`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // ==================== SIDEBAR COLLAPSE & MOBILE DRAWER ====================
+    function toggleSidebarCollapse() {
+      appState.sidebarCollapsed = !appState.sidebarCollapsed;
+      const sidebar = document.getElementById('sidebar');
+      const labels = document.querySelectorAll('.sidebar-label');
+      const icon = document.getElementById('collapse-icon');
+
+      if (appState.sidebarCollapsed) {
+        sidebar.style.width = '84px';
+        labels.forEach(el => el.classList.add('hidden'));
+        icon.classList.add('rotate-180');
+      } else {
+        sidebar.style.width = '280px';
+        labels.forEach(el => el.classList.remove('hidden'));
+        icon.classList.remove('rotate-180');
+      }
+    }
+
+    function toggleMobileSidebar(show) {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('mobile-backdrop');
+      if (show) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    // ==================== UTILITIES & TOAST ====================
+    function escapeHtmlText(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function escapeHtmlAttr(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'bg-obsidian-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-gold-500/40 text-xs sm:text-sm font-medium flex items-center gap-2.5 fade-in';
+      el.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-gold-400 shrink-0"></span><span>${escapeHtmlText(message)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 250);
+      }, 3200);
+    }
+
+    // ==================== BOOTSTRAP ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      updateHeaderMeta();
+      renderSidebar();
+      renderTabView();
+    });
+  </script>
+</body>
+</html>
